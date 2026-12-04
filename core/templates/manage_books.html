@@ -1,0 +1,248 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DIGISHELF | Manage Books</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #f7f3ed;
+            color: #3d3028;
+        }
+
+        header {
+            background: #49372d;
+            color: white;
+            padding: 22px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        header h2 {
+            font-family: 'Playfair Display', serif;
+            letter-spacing: 2px;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .container {
+            width: 86%;
+            max-width: 1200px;
+            margin: 45px auto;
+        }
+
+        .top-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 28px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 34px;
+        }
+
+        .subtitle {
+            color: #88796d;
+            margin-top: 7px;
+            font-size: 14px;
+        }
+
+        .add-btn {
+            background: #80634f;
+            color: white;
+            padding: 13px 22px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .add-btn:hover {
+            background: #49372d;
+        }
+
+        .table-wrapper {
+            background: white;
+            border-radius: 12px;
+            overflow-x: auto;
+            box-shadow: 0 5px 25px rgba(70, 50, 35, 0.07);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 750px;
+        }
+
+        th {
+            background: #eee6dc;
+            color: #49372d;
+            text-align: left;
+            padding: 17px;
+            font-size: 13px;
+        }
+
+        td {
+            padding: 17px;
+            border-bottom: 1px solid #eee9e3;
+            font-size: 14px;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .edit-btn, .delete-btn {
+            border: none;
+            padding: 8px 13px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .edit-btn {
+            background: #eee6dc;
+            color: #49372d;
+        }
+
+        .delete-btn {
+            background: #f8e4e1;
+            color: #a33e32;
+        }
+
+        .delete-form {
+            display: inline;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 45px;
+            color: #88796d;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 25px;
+            color: #80634f;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        @media(max-width: 600px) {
+            .container {
+                width: 92%;
+                margin: 30px auto;
+            }
+
+            h1 {
+                font-size: 27px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>DIGISHELF</h2>
+    <a href="{% url 'admin_dashboard' %}">← Admin Dashboard</a>
+</header>
+
+<div class="container">
+
+    <div class="top-section">
+        <div>
+            <h1>Manage Books</h1>
+            <p class="subtitle">Add, update and manage your library collection.</p>
+        </div>
+
+        <a href="{% url 'add_book' %}" class="add-btn">
+            + Add New Book
+        </a>
+    </div>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Book Title</th>
+                    <th>Author</th>
+                    <th>Category</th>
+                    <th>Year</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for book in books %}
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td>{{ book.title }}</td>
+                    <td>{{ book.author }}</td>
+                    <td>{{ book.category }}</td>
+                    <td>{{ book.published_year|default:"—" }}</td>
+
+                    <td>
+                        <a href="{% url 'edit_book' book.id %}" class="edit-btn">
+                            Edit
+                        </a>
+
+                        <form method="POST"
+                              action="{% url 'delete_book' book.id %}"
+                              class="delete-form"
+                              onsubmit="return confirm('Are you sure you want to delete this book?');">
+
+                            {% csrf_token %}
+
+                            <button type="submit" class="delete-btn">
+                                Delete
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+
+                {% empty %}
+                <tr>
+                    <td colspan="6" class="empty">
+                        No books available. Click "Add New Book" to get started.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <a href="{% url 'admin_dashboard' %}" class="back-link">
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

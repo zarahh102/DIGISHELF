@@ -1,0 +1,265 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DIGISHELF | Admin Dashboard</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #f7f3ed;
+            color: #49372d;
+        }
+
+        header {
+            background: #49372d;
+            color: white;
+            padding: 22px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 25px;
+            letter-spacing: 3px;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .container {
+            width: 86%;
+            max-width: 1200px;
+            margin: 45px auto;
+        }
+
+        .welcome {
+            margin-bottom: 35px;
+        }
+
+        .welcome h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+        }
+
+        .welcome p {
+            color: #88796d;
+            margin-top: 9px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(70, 50, 35, 0.06);
+        }
+
+        .stat-card p {
+            color: #88796d;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .stat-card h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            color: #80634f;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 25px;
+            margin-bottom: 20px;
+        }
+
+        .management {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .management-card {
+            background: white;
+            padding: 23px;
+            border-radius: 10px;
+            border: 1px solid #eee6dc;
+            transition: 0.3s;
+        }
+
+        .management-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 20px rgba(70, 50, 35, 0.08);
+        }
+
+        .management-card h3 {
+            margin-bottom: 8px;
+            font-size: 17px;
+        }
+
+        .management-card p {
+            color: #88796d;
+            font-size: 13px;
+            margin-bottom: 16px;
+        }
+
+        .management-card a {
+            display: inline-block;
+            background: #80634f;
+            color: white;
+            padding: 10px 17px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .management-card a:hover {
+            background: #49372d;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 15px;
+            color: #88796d;
+            font-size: 13px;
+        }
+
+        @media(max-width: 800px) {
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 550px) {
+            .container {
+                width: 92%;
+            }
+
+            .stats,
+            .management {
+                grid-template-columns: 1fr;
+            }
+
+            .welcome h1 {
+                font-size: 29px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">DIGISHELF</div>
+    <a href="{% url 'logout' %}">Logout ↗</a>
+</header>
+
+<div class="container">
+
+    <div class="welcome">
+        <h1>Admin Dashboard</h1>
+        <p>Welcome to your DIGISHELF library management system.</p>
+    </div>
+
+    <!-- STATISTICS -->
+
+    <div class="stats">
+
+        <div class="stat-card">
+            <p>Total Books</p>
+            <h2>{{ total_books }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Total Users</p>
+            <h2>{{ total_users }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Available Books</p>
+            <h2>{{ available_books }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Borrowed Books</p>
+            <h2>{{ borrowed_books }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Overdue Books</p>
+            <h2>{{ overdue_books }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Total Reviews</p>
+            <h2>{{ total_reviews }}</h2>
+        </div>
+
+    </div>
+
+    <!-- QUICK MANAGEMENT -->
+
+    <h2 class="section-title">Quick Management</h2>
+
+    <div class="management">
+
+        <div class="management-card">
+            <h3>Manage Books</h3>
+            <p>Add new books, edit book details and remove books.</p>
+            <a href="{% url 'manage_books' %}">Manage Books</a>
+        </div>
+
+        <div class="management-card">
+            <h3>Manage Borrowing</h3>
+            <p>View and manage all book borrowing records.</p>
+            <a href="/admin/core/bookissue/">Manage Issues</a>
+        </div>
+
+        <div class="management-card">
+            <h3>Manage Reviews</h3>
+            <p>View and manage reviews submitted by users.</p>
+            <a href="/admin/core/review/">Manage Reviews</a>
+        </div>
+
+        <div class="management-card">
+            <h3>Django Admin</h3>
+            <p>Access the complete Django administration panel.</p>
+            <a href="/admin/">Open Admin Panel</a>
+        </div>
+
+    </div>
+
+</div>
+
+<footer>
+    © 2026 DIGISHELF | Digital Library Management System
+</footer>
+
+</body>
+</html>

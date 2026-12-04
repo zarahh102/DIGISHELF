@@ -1,0 +1,545 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DIGISHELF | My Dashboard</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #f8f5ef;
+            color: #49382e;
+        }
+
+        header {
+            background: #49382e;
+            color: white;
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+
+        .welcome {
+            margin-bottom: 35px;
+        }
+
+        .welcome h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .welcome p {
+            color: #806e60;
+        }
+
+        .profile-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 600px;
+            box-shadow: 0 5px 20px rgba(73, 56, 46, 0.08);
+            margin-bottom: 55px;
+        }
+
+        .profile-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 25px;
+            margin-bottom: 20px;
+        }
+
+        .info {
+            margin-bottom: 18px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #eee5d8;
+        }
+
+        .info strong {
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .info p {
+            color: #806e60;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 30px;
+            margin-bottom: 25px;
+        }
+
+        .book-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 25px;
+        }
+
+        .book-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(73, 56, 46, 0.08);
+            transition: 0.3s;
+        }
+
+        .book-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .book-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .book-emoji {
+            height: 250px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #eee5d8;
+            font-size: 65px;
+        }
+
+        .book-info {
+            padding: 20px;
+        }
+
+        .book-info h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+
+        .book-info p {
+            color: #806e60;
+            font-size: 14px;
+            margin-bottom: 6px;
+        }
+
+        .book-link {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .empty-message {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            color: #806e60;
+            grid-column: 1 / -1;
+        }
+
+        .favourite-heading {
+            margin-top: 65px;
+        }
+
+        .heart {
+            color: #a34c59;
+        }
+
+        .recent-heading {
+            margin-top: 65px;
+        }
+
+        .recent-icon {
+            color: #a4774f;
+        }
+
+        .borrow-heading {
+            margin-top: 65px;
+        }
+
+        .borrow-details {
+            background: #f8f5ef;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 12px;
+        }
+
+        .borrow-details p {
+            margin-bottom: 7px;
+        }
+
+        .status-issued {
+            color: #a4774f;
+            font-weight: 700;
+        }
+
+        .status-returned {
+            color: #55775a;
+            font-weight: 700;
+        }
+
+        .return-btn {
+            background: #49382e;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 7px;
+            cursor: pointer;
+            margin-top: 12px;
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 600;
+        }
+
+        .return-btn:hover {
+            background: #80634e;
+        }
+
+        /* Overdue Books Styling */
+
+        .overdue-heading {
+            margin-top: 65px;
+        }
+
+        .overdue-card {
+            border: 1px solid #e6c6c0;
+        }
+
+        .overdue-details {
+            background: #fbefec;
+            padding: 14px;
+            border-radius: 8px;
+            margin-top: 12px;
+        }
+
+        .overdue-details p {
+            margin-bottom: 8px;
+        }
+
+        .status-overdue {
+            color: #a34c45;
+            font-weight: 700;
+        }
+
+        .overdue-days {
+            color: #a34c45;
+            font-weight: 700;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 30px;
+            color: #806e60;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 18px 5%;
+            }
+
+            .welcome h2 {
+                font-size: 28px;
+            }
+
+            .section-title {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>DIGISHELF</h1>
+
+        <nav>
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'logout' %}">Logout</a>
+        </nav>
+    </header>
+
+    <div class="container">
+
+        <div class="welcome">
+            <h2>Welcome, {{ user.username }}! 👋</h2>
+            <p>Welcome to your personal digital library dashboard.</p>
+        </div>
+
+        <!-- My Profile -->
+
+        <div class="profile-card">
+            <h3>My Profile</h3>
+
+            <div class="info">
+                <strong>Username</strong>
+                <p>{{ user.username }}</p>
+            </div>
+
+            <div class="info">
+                <strong>Email Address</strong>
+                <p>{{ user.email|default:"Not provided" }}</p>
+            </div>
+
+            <div class="info">
+                <strong>Account Status</strong>
+                <p>Active Member</p>
+            </div>
+        </div>
+
+        <!-- My Books -->
+
+        <h2 class="section-title">My Books 📚</h2>
+
+        <div class="book-grid">
+            {% for book in books %}
+                <a href="{% url 'book_detail' book.id %}" class="book-link">
+                    <div class="book-card">
+                        {% if book.cover_image %}
+                            <img src="{{ book.cover_image }}" alt="{{ book.title }}">
+                        {% else %}
+                            <div class="book-emoji">📚</div>
+                        {% endif %}
+
+                        <div class="book-info">
+                            <h3>{{ book.title }}</h3>
+                            <p>By {{ book.author }}</p>
+                            <p>{{ book.category }}</p>
+                        </div>
+                    </div>
+                </a>
+            {% empty %}
+                <div class="empty-message">
+                    <h3>No books available yet!</h3>
+                    <p>Books will appear here when they are added to the library.</p>
+                </div>
+            {% endfor %}
+        </div>
+
+        <!-- My Borrowed Books -->
+
+        <h2 class="section-title borrow-heading">
+            My Borrowed Books 📖
+        </h2>
+
+        <div class="book-grid">
+            {% for issue in issued_books %}
+                <div class="book-card">
+                    {% if issue.book.cover_image %}
+                        <img src="{{ issue.book.cover_image }}" alt="{{ issue.book.title }}">
+                    {% else %}
+                        <div class="book-emoji">📚</div>
+                    {% endif %}
+
+                    <div class="book-info">
+                        <h3>{{ issue.book.title }}</h3>
+                        <p>By {{ issue.book.author }}</p>
+
+                        <div class="borrow-details">
+                            <p class="status-issued">● Currently Borrowed</p>
+                            <p><strong>Borrowed:</strong> {{ issue.issue_date }}</p>
+                            <p><strong>Due Date:</strong> {{ issue.due_date }}</p>
+                        </div>
+
+                        <form method="POST" action="{% url 'return_book' issue.id %}">
+                            {% csrf_token %}
+                            <button type="submit" class="return-btn">
+                                ↩ Return Book
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            {% empty %}
+                <div class="empty-message">
+                    <h3>You haven't borrowed any books yet!</h3>
+                    <p>Visit the library and borrow your favourite book.</p>
+                </div>
+            {% endfor %}
+        </div>
+
+        <!-- Overdue Books -->
+
+        <h2 class="section-title overdue-heading">
+            Overdue Books ⚠️
+        </h2>
+
+        <div class="book-grid">
+            {% for issue in overdue_books %}
+                <div class="book-card overdue-card">
+
+                    {% if issue.book.cover_image %}
+                        <img src="{{ issue.book.cover_image }}" alt="{{ issue.book.title }}">
+                    {% else %}
+                        <div class="book-emoji">📚</div>
+                    {% endif %}
+
+                    <div class="book-info">
+                        <h3>{{ issue.book.title }}</h3>
+                        <p>By {{ issue.book.author }}</p>
+
+                        <div class="overdue-details">
+                            <p class="status-overdue">⚠ Overdue Book</p>
+
+                            <p>
+                                <strong>Borrowed:</strong>
+                                {{ issue.issue_date }}
+                            </p>
+
+                            <p>
+                                <strong>Due Date:</strong>
+                                {{ issue.due_date }}
+                            </p>
+
+                            <p class="overdue-days">
+                                {{ issue.days_overdue }} day{{ issue.days_overdue|pluralize }} overdue
+                            </p>
+                        </div>
+
+                        <form method="POST" action="{% url 'return_book' issue.id %}">
+                            {% csrf_token %}
+                            <button type="submit" class="return-btn">
+                                ↩ Return Book
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+            {% empty %}
+
+                <div class="empty-message">
+                    <h3>You're all caught up! 🤎</h3>
+                    <p>You don't have any overdue books.</p>
+                </div>
+
+            {% endfor %}
+        </div>
+
+        <!-- Previously Returned Books -->
+
+        <h2 class="section-title borrow-heading">
+            Previously Returned Books ↩
+        </h2>
+
+        <div class="book-grid">
+            {% for issue in returned_books %}
+                <div class="book-card">
+                    {% if issue.book.cover_image %}
+                        <img src="{{ issue.book.cover_image }}" alt="{{ issue.book.title }}">
+                    {% else %}
+                        <div class="book-emoji">📚</div>
+                    {% endif %}
+
+                    <div class="book-info">
+                        <h3>{{ issue.book.title }}</h3>
+                        <p>By {{ issue.book.author }}</p>
+
+                        <div class="borrow-details">
+                            <p class="status-returned">✓ Successfully Returned</p>
+                            <p><strong>Borrowed:</strong> {{ issue.issue_date }}</p>
+                            <p><strong>Due Date:</strong> {{ issue.due_date }}</p>
+                            <p><strong>Return Date:</strong> {{ issue.return_date }}</p>
+                        </div>
+                    </div>
+                </div>
+            {% empty %}
+                <div class="empty-message">
+                    <h3>No returned books yet!</h3>
+                    <p>Your returned books will appear here.</p>
+                </div>
+            {% endfor %}
+        </div>
+
+        <!-- My Favourite Books -->
+
+        <h2 class="section-title favourite-heading">
+            My Favourite Books <span class="heart">♥</span>
+        </h2>
+
+        <div class="book-grid">
+            {% for book in favourite_books %}
+                <a href="{% url 'book_detail' book.id %}" class="book-link">
+                    <div class="book-card">
+                        {% if book.cover_image %}
+                            <img src="{{ book.cover_image }}" alt="{{ book.title }}">
+                        {% else %}
+                            <div class="book-emoji">📚</div>
+                        {% endif %}
+
+                        <div class="book-info">
+                            <h3>{{ book.title }}</h3>
+                            <p>By {{ book.author }}</p>
+                            <p>{{ book.category }}</p>
+                            <p class="heart">♥ Added to Favourites</p>
+                        </div>
+                    </div>
+                </a>
+            {% empty %}
+                <div class="empty-message">
+                    <h3>No favourite books yet! ❤️</h3>
+                    <p>Open any book and click Add to Favourites to save it here.</p>
+                </div>
+            {% endfor %}
+        </div>
+
+        <!-- Recently Viewed Books -->
+
+        <h2 class="section-title recent-heading">
+            Recently Viewed Books <span class="recent-icon">↻</span>
+        </h2>
+
+        <div class="book-grid">
+            {% for book in recently_viewed_books %}
+                <a href="{% url 'book_detail' book.id %}" class="book-link">
+                    <div class="book-card">
+                        {% if book.cover_image %}
+                            <img src="{{ book.cover_image }}" alt="{{ book.title }}">
+                        {% else %}
+                            <div class="book-emoji">📚</div>
+                        {% endif %}
+
+                        <div class="book-info">
+                            <h3>{{ book.title }}</h3>
+                            <p>By {{ book.author }}</p>
+                            <p>{{ book.category }}</p>
+                            <p class="recent-icon">↻ Recently Viewed</p>
+                        </div>
+                    </div>
+                </a>
+            {% empty %}
+                <div class="empty-message">
+                    <h3>No recently viewed books yet!</h3>
+                    <p>Open any book while logged in, and it will appear here.</p>
+                </div>
+            {% endfor %}
+        </div>
+
+    </div>
+
+    <div class="footer">
+        © 2026 DIGISHELF | Your Digital Library
+    </div>
+
+</body>
+</html>

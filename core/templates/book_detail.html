@@ -1,0 +1,572 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ book.title }} | DIGISHELF</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f8f5ef;
+            font-family: 'DM Sans', sans-serif;
+            color: #49382e;
+        }
+
+        header {
+            padding: 25px 8%;
+            background: #eee5d8;
+        }
+
+        header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 60px auto;
+            padding: 30px;
+            display: flex;
+            gap: 45px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .cover {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .cover img {
+            width: 100%;
+            max-width: 350px;
+            height: 420px;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        .emoji {
+            font-size: 150px;
+            text-align: center;
+            padding: 100px 20px;
+            background: #eee5d8;
+            border-radius: 12px;
+        }
+
+        .details {
+            flex: 1.5;
+            min-width: 250px;
+        }
+
+        .details h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 38px;
+            margin-bottom: 15px;
+        }
+
+        .details p {
+            margin: 15px 0;
+            line-height: 1.7;
+            font-size: 16px;
+        }
+
+        .category {
+            display: inline-block;
+            background: #eee5d8;
+            padding: 8px 18px;
+            border-radius: 20px;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 12px 25px;
+            background: #49382e;
+            color: white;
+            text-decoration: none;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+        }
+
+        .back-btn:hover {
+            background: #725744;
+        }
+
+        .favourite-btn {
+            background: #9b4b55;
+        }
+
+        .favourite-btn:hover {
+            background: #773640;
+        }
+
+        .borrow-btn {
+            background: #725744;
+        }
+
+        .borrow-btn:hover {
+            background: #49382e;
+        }
+
+        .issued-message {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 18px;
+            background: #eee5d8;
+            color: #49382e;
+            border-radius: 8px;
+        }
+
+        /* Book Availability */
+
+        .availability {
+            display: inline-block;
+            padding: 9px 18px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 700;
+            margin: 15px 0;
+        }
+
+        .available {
+            background: #e2eee2;
+            color: #356b3b;
+        }
+
+        .unavailable {
+            background: #f5e2df;
+            color: #a34235;
+        }
+
+        /* Reviews Section */
+
+        .reviews-section {
+            max-width: 1000px;
+            margin: 20px auto 60px;
+            padding: 30px;
+        }
+
+        .reviews-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .average-rating {
+            background: #eee5d8;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+        }
+
+        .stars {
+            color: #d49b32;
+            font-size: 23px;
+            letter-spacing: 3px;
+        }
+
+        .review-form {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(73, 56, 46, 0.08);
+            margin-bottom: 35px;
+        }
+
+        .review-form h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .review-form label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .review-form select,
+        .review-form textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d8cabb;
+            border-radius: 7px;
+            font-family: 'DM Sans', sans-serif;
+            margin-bottom: 20px;
+            background: #fff;
+        }
+
+        .review-form textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .review-form button {
+            padding: 12px 25px;
+            background: #49382e;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .review-form button:hover {
+            background: #725744;
+        }
+
+        .review-card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            margin-bottom: 18px;
+            box-shadow: 0 5px 20px rgba(73, 56, 46, 0.06);
+        }
+
+        .review-card h4 {
+            font-size: 17px;
+            margin-bottom: 8px;
+        }
+
+        .review-card p {
+            line-height: 1.7;
+            margin-top: 10px;
+            color: #806e60;
+        }
+
+        .review-date {
+            font-size: 12px;
+            color: #a18d7d;
+            margin-top: 8px;
+        }
+
+        .login-message,
+        .no-reviews {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            color: #806e60;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 25px;
+            color: #806e60;
+        }
+
+        @media (max-width: 600px) {
+            .container,
+            .reviews-section {
+                padding: 20px;
+            }
+
+            .details h1 {
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h2>DIGISHELF</h2>
+    </header>
+
+    <!-- Book Details -->
+
+    <div class="container">
+
+        <div class="cover">
+            {% if book.cover_image %}
+                <img src="{{ book.cover_image }}" alt="{{ book.title }}">
+            {% else %}
+                <div class="emoji">📚</div>
+            {% endif %}
+        </div>
+
+        <div class="details">
+
+            <h1>{{ book.title }}</h1>
+
+            <p><strong>Author:</strong> {{ book.author }}</p>
+
+            <p>
+                <strong>Category:</strong>
+                <span class="category">{{ book.category }}</span>
+            </p>
+
+            <p>
+                <strong>Published Year:</strong>
+                {{ book.published_year|default:"Not specified" }}
+            </p>
+
+            <p><strong>About this Book:</strong></p>
+            <p>{{ book.description }}</p>
+
+            <!-- Book Availability -->
+
+            {% if book.is_available %}
+                <div class="availability available">
+                    ✓ Available for Borrowing
+                </div>
+            {% else %}
+                <div class="availability unavailable">
+                    ✕ Currently Borrowed
+                </div>
+            {% endif %}
+
+            <!-- Borrow Book -->
+
+            {% if user.is_authenticated %}
+
+                {% if active_issue %}
+
+                    <div class="issued-message">
+                        📚 You have already borrowed this book.
+                        <p>Due date: {{ active_issue.due_date }}</p>
+                    </div>
+
+                {% elif not book.is_available %}
+
+                    <div class="issued-message">
+                        Sorry! This book is currently borrowed by another reader.
+                    </div>
+
+                {% else %}
+
+                    <form method="POST"
+                          action="{% url 'issue_book' book.id %}">
+
+                        {% csrf_token %}
+
+                        <button type="submit"
+                                class="back-btn borrow-btn">
+                            📖 Borrow This Book
+                        </button>
+
+                    </form>
+
+                {% endif %}
+
+            {% else %}
+
+                <p>Login to borrow this book.</p>
+
+                <a href="{% url 'login' %}" class="back-btn">
+                    Login to Borrow
+                </a>
+
+            {% endif %}
+
+            <!-- Favourite Button -->
+
+            {% if user.is_authenticated %}
+
+                <form method="POST"
+                      action="{% url 'toggle_favourite' book.id %}">
+
+                    {% csrf_token %}
+
+                    {% if is_favourite %}
+                        <button type="submit"
+                                class="back-btn favourite-btn">
+                            ❤️ Remove from Favourites
+                        </button>
+                    {% else %}
+                        <button type="submit"
+                                class="back-btn favourite-btn">
+                            ♡ Add to Favourites
+                        </button>
+                    {% endif %}
+
+                </form>
+
+            {% else %}
+
+                <p>Login to save this book to your favourites.</p>
+
+                <a href="{% url 'login' %}" class="back-btn">
+                    Login to Favourite
+                </a>
+
+            {% endif %}
+
+            <!-- PDF Buttons -->
+
+            {% if book.pdf_file %}
+
+                <a href="{{ book.pdf_file.url }}"
+                   target="_blank"
+                   class="back-btn">
+                    📖 Read Book
+                </a>
+
+                <a href="{{ book.pdf_file.url }}"
+                   download
+                   class="back-btn">
+                    ⬇ Download PDF
+                </a>
+
+            {% endif %}
+
+            <a href="{% url 'home' %}" class="back-btn">
+                ← Back to Library
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- Reviews and Ratings -->
+
+    <section class="reviews-section">
+
+        <h2>Reviews & Ratings ⭐</h2>
+
+        <div class="average-rating">
+
+            <h3>Overall Book Rating</h3>
+
+            {% if average_rating %}
+                <div class="stars">
+                    {{ average_rating|floatformat:1 }} / 5 ⭐
+                </div>
+
+                <p>{{ total_reviews }} review(s) from readers</p>
+            {% else %}
+                <p>No ratings yet. Be the first to review this book!</p>
+            {% endif %}
+
+        </div>
+
+        <!-- Review Form -->
+
+        {% if user.is_authenticated %}
+
+            <div class="review-form">
+
+                <h3>
+                    {% if user_review %}
+                        Update Your Review
+                    {% else %}
+                        Write a Review
+                    {% endif %}
+                </h3>
+
+                <form method="POST"
+                      action="{% url 'submit_review' book.id %}">
+
+                    {% csrf_token %}
+
+                    <label for="rating">Give Your Rating</label>
+
+                    <select name="rating" id="rating" required>
+
+                        <option value="">Select your rating</option>
+
+                        <option value="5" {% if user_review.rating == 5 %}selected{% endif %}>
+                            ⭐⭐⭐⭐⭐ - Excellent
+                        </option>
+
+                        <option value="4" {% if user_review.rating == 4 %}selected{% endif %}>
+                            ⭐⭐⭐⭐ - Very Good
+                        </option>
+
+                        <option value="3" {% if user_review.rating == 3 %}selected{% endif %}>
+                            ⭐⭐⭐ - Good
+                        </option>
+
+                        <option value="2" {% if user_review.rating == 2 %}selected{% endif %}>
+                            ⭐⭐ - Fair
+                        </option>
+
+                        <option value="1" {% if user_review.rating == 1 %}selected{% endif %}>
+                            ⭐ - Poor
+                        </option>
+
+                    </select>
+
+                    <label for="comment">Your Review</label>
+
+                    <textarea
+                        name="comment"
+                        id="comment"
+                        placeholder="Share your thoughts about this book..."
+                        required>{% if user_review %}{{ user_review.comment }}{% endif %}</textarea>
+
+                    <button type="submit">
+                        {% if user_review %}
+                            Update Review
+                        {% else %}
+                            Submit Review
+                        {% endif %}
+                    </button>
+
+                </form>
+
+            </div>
+
+        {% else %}
+
+            <div class="login-message">
+                <p>Please login to rate and review this book.</p>
+
+                <a href="{% url 'login' %}" class="back-btn">
+                    Login to Write a Review
+                </a>
+            </div>
+
+        {% endif %}
+
+        <!-- Display All Reviews -->
+
+        <h2>Reader Reviews</h2>
+
+        {% for review in reviews %}
+
+            <div class="review-card">
+
+                <h4>{{ review.user.username }}</h4>
+
+                <div class="stars">
+                    {% if review.rating >= 1 %}★{% endif %}{% if review.rating >= 2 %}★{% endif %}{% if review.rating >= 3 %}★{% endif %}{% if review.rating >= 4 %}★{% endif %}{% if review.rating >= 5 %}★{% endif %}
+                </div>
+
+                <p>{{ review.comment }}</p>
+
+                <div class="review-date">
+                    {{ review.created_at|date:"d M Y" }}
+                </div>
+
+            </div>
+
+        {% empty %}
+
+            <div class="no-reviews">
+                <p>No reviews have been submitted yet. Be the first reader to share your experience!</p>
+            </div>
+
+        {% endfor %}
+
+    </section>
+
+    <div class="footer">
+        © 2026 DIGISHELF | Your Digital Library
+    </div>
+
+</body>
+</html>

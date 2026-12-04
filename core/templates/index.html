@@ -1,0 +1,441 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DIGISHELF | Digital Library</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f8f5ef;
+            color: #49382e;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        header {
+            background: #49382e;
+            color: #fffaf2;
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        /* DIGISHELF TEXT LOGO */
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 30px;
+            font-weight: 700;
+            color: #fffaf2;
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 22px;
+        }
+
+        nav a {
+            color: #fffaf2;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #dfc5a5;
+        }
+
+        .welcome-user {
+            color: #dfc5a5;
+            font-size: 14px;
+        }
+
+        .nav-btn {
+            background: #dfc5a5;
+            color: #49382e;
+            padding: 9px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        .nav-btn:hover {
+            background: #fffaf2;
+            color: #49382e;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 90px 20px;
+            background: #eee5d8;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 48px;
+            margin-bottom: 18px;
+            color: #49382e;
+        }
+
+        .hero p {
+            color: #79685a;
+            font-size: 16px;
+            margin-bottom: 30px;
+        }
+
+        .search-form {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .search-box {
+            padding: 15px 20px;
+            width: 320px;
+            max-width: 70%;
+            border: 1px solid #d6c5b1;
+            border-radius: 30px;
+            background: #fffdf9;
+            outline: none;
+        }
+
+        .search-btn {
+            padding: 15px 26px;
+            background: #725744;
+            color: white;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+        }
+
+        .search-btn:hover {
+            background: #49382e;
+        }
+
+        .books {
+            padding: 65px 8%;
+            text-align: center;
+        }
+
+        .books h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            margin-bottom: 12px;
+        }
+
+        .section-subtitle {
+            color: #887969;
+            margin-bottom: 30px;
+        }
+
+        .search-message {
+            color: #725744;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .filter-form {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 35px;
+        }
+
+        .filter-form label {
+            font-weight: 600;
+        }
+
+        .category-select {
+            padding: 12px 18px;
+            min-width: 210px;
+            border: 1px solid #d6c5b1;
+            border-radius: 25px;
+            background: #fffdf9;
+            color: #49382e;
+            outline: none;
+        }
+
+        .filter-btn {
+            padding: 12px 24px;
+            background: #725744;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+        }
+
+        .filter-btn:hover {
+            background: #49382e;
+        }
+
+        .clear-filter {
+            color: #725744;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .book-container {
+            display: flex;
+            justify-content: center;
+            gap: 28px;
+            flex-wrap: wrap;
+        }
+
+        .book-link {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .book-card {
+            background: #fffdf9;
+            padding: 22px;
+            width: 245px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px #49382e12;
+            transition: transform 0.3s;
+        }
+
+        .book-card:hover {
+            transform: translateY(-7px);
+        }
+
+        .book-card img {
+            width: 100%;
+            height: 230px;
+            object-fit: contain;
+            margin-bottom: 18px;
+        }
+
+        .book-card .emoji {
+            font-size: 60px;
+            margin-bottom: 18px;
+        }
+
+        .book-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 21px;
+            margin-bottom: 10px;
+        }
+
+        .book-card p {
+            font-size: 13px;
+            color: #79685a;
+            line-height: 1.7;
+            margin-bottom: 5px;
+        }
+
+        .no-books {
+            color: #887969;
+            padding: 25px;
+        }
+
+        footer {
+            background: #49382e;
+            color: #fffaf2;
+            text-align: center;
+            padding: 25px;
+            margin-top: 40px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                gap: 18px;
+            }
+
+            nav {
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .hero h1 {
+                font-size: 35px;
+            }
+
+            .search-box {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+
+        <a href="{% url 'home' %}" class="logo">
+            DIGISHELF
+        </a>
+
+        <nav>
+            <a href="/">Home</a>
+            <a href="#books">Books</a>
+            <a href="#about">About</a>
+
+            {% if user.is_authenticated %}
+
+                <span class="welcome-user">
+                    Hi, {{ user.username }}!
+                </span>
+
+                <a href="{% url 'dashboard' %}">Dashboard</a>
+
+                <a href="{% url 'logout' %}" class="nav-btn">
+                    Logout
+                </a>
+
+            {% else %}
+
+                <a href="{% url 'login' %}">Login</a>
+
+                <a href="{% url 'register' %}" class="nav-btn">
+                    Register
+                </a>
+
+            {% endif %}
+        </nav>
+
+    </header>
+
+    <section class="hero">
+
+        <h1>A World of Stories Awaits</h1>
+
+        <p>
+            Discover your next favourite book with DIGISHELF.
+        </p>
+
+        <form method="GET" action="{% url 'home' %}" class="search-form">
+
+            <input
+                type="text"
+                name="q"
+                class="search-box"
+                placeholder="Search your favourite books..."
+                value="{{ query }}"
+            >
+
+            <button type="submit" class="search-btn">
+                Search
+            </button>
+
+        </form>
+
+    </section>
+
+    <section class="books" id="books">
+
+        <h2>Our Book Collection</h2>
+
+        <p class="section-subtitle">
+            A little something for every curious mind.
+        </p>
+
+        <form method="GET" action="{% url 'home' %}" class="filter-form">
+
+            <label for="category">Browse by Category:</label>
+
+            <select name="category" id="category" class="category-select">
+
+                <option value="">All Categories</option>
+
+                {% for category in categories %}
+
+                    <option value="{{ category }}"
+                        {% if selected_category == category %}selected{% endif %}>
+                        {{ category }}
+                    </option>
+
+                {% endfor %}
+
+            </select>
+
+            <button type="submit" class="filter-btn">
+                Apply Filter
+            </button>
+
+            <a href="{% url 'home' %}" class="clear-filter">
+                Clear Filters
+            </a>
+
+        </form>
+
+        {% if query %}
+            <p class="search-message">
+                Showing results for "{{ query }}"
+            </p>
+        {% endif %}
+
+        {% if selected_category %}
+            <p class="search-message">
+                Category: {{ selected_category }}
+            </p>
+        {% endif %}
+
+        <div class="book-container">
+
+            {% for book in books %}
+
+                <a href="{% url 'book_detail' book.id %}" class="book-link">
+
+                    <div class="book-card">
+
+                        {% if book.cover_image %}
+                            <img src="{{ book.cover_image }}"
+                                 alt="{{ book.title }}">
+                        {% else %}
+                            <div class="emoji">📚</div>
+                        {% endif %}
+
+                        <h3>{{ book.title }}</h3>
+
+                        <p>By {{ book.author }}</p>
+
+                        <p>{{ book.category }}</p>
+
+                        <p>{{ book.description }}</p>
+
+                    </div>
+
+                </a>
+
+            {% empty %}
+
+                <div class="no-books">
+                    <h3>No books found!</h3>
+                    <p>Try another search or category.</p>
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+    <footer id="about">
+        <p>
+            © 2026 DIGISHELF | A little corner for book lovers.
+        </p>
+    </footer>
+
+</body>
+</html>
