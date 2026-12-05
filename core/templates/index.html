@@ -17,7 +17,17 @@
         }
 
         body {
-            background: #f8f5ef;
+            background:
+                linear-gradient(
+                    rgba(248, 245, 239, 0.48),
+                    rgba(248, 245, 239, 0.48)
+                ),
+                url("{% static 'images/digishelf-wallpaper.webp.jpg' %}");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+
             color: #49382e;
             font-family: 'DM Sans', sans-serif;
         }
@@ -33,7 +43,6 @@
             gap: 15px;
         }
 
-        /* DIGISHELF TEXT LOGO */
         .logo {
             font-family: 'Playfair Display', serif;
             font-size: 30px;
@@ -81,7 +90,7 @@
         .hero {
             text-align: center;
             padding: 90px 20px;
-            background: #eee5d8;
+            background: rgba(238, 229, 216, 0.78);
         }
 
         .hero h1 {
@@ -130,6 +139,7 @@
         .books {
             padding: 65px 8%;
             text-align: center;
+            background: rgba(248, 245, 239, 0.72);
         }
 
         .books h2 {
@@ -139,7 +149,7 @@
         }
 
         .section-subtitle {
-            color: #887969;
+            color: #79685a;
             margin-bottom: 30px;
         }
 
@@ -209,7 +219,7 @@
             padding: 22px;
             width: 245px;
             border-radius: 15px;
-            box-shadow: 0 5px 20px #49382e12;
+            box-shadow: 0 5px 20px #49382e20;
             transition: transform 0.3s;
         }
 
