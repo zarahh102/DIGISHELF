@@ -66,6 +66,12 @@ urlpatterns = [
     ),
 
     path(
+        'book/<int:book_id>/mark-read/',
+        views.mark_book_read,
+        name='mark_book_read'
+    ),
+
+    path(
         'return/<int:issue_id>/',
         views.return_book,
         name='return_book'

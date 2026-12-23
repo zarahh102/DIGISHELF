@@ -7,10 +7,45 @@ from django.contrib.auth import authenticate, login as auth_login, logout
 from django.contrib.auth.decorators import login_required
 from django.contrib.admin.views.decorators import staff_member_required
 from django.views.decorators.http import require_POST
+from django.utils import timezone
 from datetime import date, timedelta
 
-from .models import Book, Favourite, RecentlyViewed, Review, BookIssue
+from .models import (
+    Book,
+    Favourite,
+    RecentlyViewed,
+    Review,
+    BookIssue,
+    ReadingActivity,
+    QuizResult
+)
 from .forms import BookForm
+
+
+# CALCULATE READING STREAK
+def calculate_reading_streak(user):
+    reading_dates = set(
+        ReadingActivity.objects.filter(
+            user=user
+        ).values_list('read_date', flat=True)
+    )
+
+    today = timezone.localdate()
+
+    if today in reading_dates:
+        current_date = today
+    elif today - timedelta(days=1) in reading_dates:
+        current_date = today - timedelta(days=1)
+    else:
+        return 0
+
+    streak = 0
+
+    while current_date in reading_dates:
+        streak += 1
+        current_date -= timedelta(days=1)
+
+    return streak
 
 
 # HOME PAGE
@@ -114,6 +149,7 @@ def book_detail(request, book_id):
     is_favourite = False
     user_review = None
     active_issue = None
+    has_read_today = False
 
     if request.user.is_authenticated:
         RecentlyViewed.objects.update_or_create(
@@ -137,6 +173,11 @@ def book_detail(request, book_id):
             status='Issued'
         ).first()
 
+        has_read_today = ReadingActivity.objects.filter(
+            user=request.user,
+            read_date=timezone.localdate()
+        ).exists()
+
     reviews = Review.objects.filter(
         book=book
     ).select_related('user')
@@ -152,8 +193,23 @@ def book_detail(request, book_id):
         'user_review': user_review,
         'average_rating': average_rating,
         'total_reviews': reviews.count(),
-        'active_issue': active_issue
+        'active_issue': active_issue,
+        'has_read_today': has_read_today
     })
+
+
+# MARK BOOK AS READ TODAY
+@login_required
+@require_POST
+def mark_book_read(request, book_id):
+    book = get_object_or_404(Book, id=book_id)
+
+    ReadingActivity.objects.get_or_create(
+        user=request.user,
+        read_date=timezone.localdate()
+    )
+
+    return redirect('book_detail', book_id=book.id)
 
 
 # SUBMIT BOOK REVIEW
@@ -229,13 +285,26 @@ def dashboard(request):
             date.today() - issue.due_date
         ).days
 
+    reading_streak = calculate_reading_streak(request.user)
+
+    total_reading_days = ReadingActivity.objects.filter(
+        user=request.user
+    ).count()
+
+    quiz_results = QuizResult.objects.filter(
+        user=request.user
+    ).select_related('book').order_by('-completed_at')
+
     return render(request, 'dashboard.html', {
         'books': books,
         'favourite_books': favourite_books,
         'recently_viewed_books': recently_viewed_books,
         'issued_books': issued_books,
         'returned_books': returned_books,
-        'overdue_books': overdue_books
+        'overdue_books': overdue_books,
+        'reading_streak': reading_streak,
+        'total_reading_days': total_reading_days,
+        'quiz_results': quiz_results
     })
 
 

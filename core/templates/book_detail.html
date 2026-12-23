@@ -371,7 +371,46 @@
                 </a>
 
             {% endif %}
+<!-- Reading History -->
 
+<div class="reading-box">
+
+    <h3>📖 Your Reading Journey</h3>
+
+    {% if user.is_authenticated %}
+
+        {% if has_read_today %}
+
+            <p>🎉 You have recorded your reading for today!</p>
+
+        {% else %}
+
+            <p>Have you started reading today?</p>
+
+            <form method="POST"
+                  action="{% url 'mark_book_read' book.id %}">
+
+                {% csrf_token %}
+
+                <button type="submit" class="back-btn reading-btn">
+                    ✓ Mark as Read Today
+                </button>
+
+            </form>
+
+        {% endif %}
+
+    {% else %}
+
+        <p>Please log in to track your reading history.</p>
+
+        <a href="{% url 'login' %}" class="back-btn">
+            Login to Track Reading
+        </a>
+
+    {% endif %}
+
+</div>
             <!-- Favourite Button -->
 
             {% if user.is_authenticated %}
